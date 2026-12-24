@@ -1,0 +1,60 @@
+.community-head {
+  background: #f4f2eb;
+  padding: 36rpx 32rpx 8rpx;
+}
+
+.page-title {
+  font-size: 54rpx;
+  font-weight: 700;
+  letter-spacing: -2rpx;
+  line-height: 1.1;
+}
+
+.page-lead {
+  font-size: 26rpx;
+  color: #6b6e79;
+  line-height: 1.65;
+  margin-top: 14rpx;
+  margin-bottom: 20rpx;
+}
+
+.toolbar {
+  align-items: center;
+}
+
+.sort-row {
+  margin: 20rpx 0 26rpx;
+}
+
+.sort-pills {
+  display: flex;
+  background: #ffffff;
+  border: 2rpx solid #d5d1c4;
+  border-radius: 999rpx;
+  padding: 4rpx;
+}
+
+.sort-pill {
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #6b6e79;
+}
+
+.sort-pill.active {
+  background: #0a0b0f;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.post-stat {
+  font-size: 23rpx;
+  color: #6b6e79;
+}
+
+.clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

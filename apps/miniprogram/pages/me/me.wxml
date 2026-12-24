@@ -1,0 +1,153 @@
+<view class="page-bottom">
+  <view wx:if="{{!user}}" class="container guest-wrap">
+    <view class="login-card">
+      <view class="kicker">MY SPACE</view>
+      <view class="login-title">登录你的 AI 引力场账号</view>
+      <view class="login-sub">微信一键登录，与网站共用同一套账号、会员权益、订单与积分。</view>
+      <button class="btn btn-primary btn-block" bindtap="handleLogin">微信一键登录</button>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="me-head">
+      <view class="avatar me-avatar">{{user.name}}</view>
+      <view class="flex-1">
+        <view class="me-name-row">
+          <text class="me-name">{{user.name}}</text>
+          <text class="tag tag-lime" wx:if="{{isPaid && currentPlan}}">{{currentPlan.name}}</text>
+          <text class="tag" wx:else>探索会员</text>
+        </view>
+        <view class="me-sub">{{user.headline || '完善资料，让大家更了解你'}}</view>
+        <view class="me-no">会员编号 {{memberNo}}</view>
+      </view>
+    </view>
+
+    <view class="container">
+      <view class="member-pass">
+        <view class="member-pass-top">
+          <text class="member-pass-brand">AI GRAVITY</text>
+          <text class="member-pass-tier">{{currentPlan ? currentPlan.name : '探索会员'}}</text>
+        </view>
+        <view class="member-pass-name">{{user.name}}</view>
+        <view class="member-pass-no">{{memberNo}}</view>
+        <view class="member-pass-foot">
+          <view>
+            <text class="label">{{isPaid ? '有效期至' : '会员有效期'}}</text>
+            <text class="value">{{isPaid ? expiryText : '永久有效'}}</text>
+          </view>
+          <view>
+            <text class="label">账户余额</text>
+            <text class="value">{{points}} 积分 · {{aiTokens}} Tokens</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="stat-grid mt-24">
+        <view class="stat-box lime">
+          <text class="stat-label">可用积分</text>
+          <text class="stat-value">{{points}}</text>
+        </view>
+        <view class="stat-box dark">
+          <text class="stat-label">AI Tokens</text>
+          <text class="stat-value">{{aiTokens}}</text>
+        </view>
+      </view>
+
+      <view class="quick-row">
+        <button class="btn btn-outline btn-sm quick-btn" bindtap="goNetwork">人脉广场</button>
+        <button class="btn btn-outline btn-sm quick-btn" bindtap="goMembership">续费 / 升级</button>
+        <button class="btn btn-ghost btn-sm quick-btn" bindtap="logout">退出登录</button>
+      </view>
+
+      <view class="section-head">
+        <view>
+          <view class="section-title">积分任务</view>
+          <view class="section-sub">签到与任务积分实时同步</view>
+        </view>
+      </view>
+      <view wx:if="{{loading}}" class="loading">加载中…</view>
+      <view wx:else class="rule-grid">
+        <view wx:for="{{rules}}" wx:key="code" wx:for-item="rule" class="rule-card">
+          <view class="flex-between">
+            <text class="rule-name">{{rule.name}}</text>
+            <text class="rule-points">+{{rule.points}}</text>
+          </view>
+          <view class="rule-desc">{{rule.description}}</view>
+          <block wx:if="{{rule.code === 'daily_checkin'}}">
+            <button wx:if="{{rule.claimed}}" class="btn btn-outline btn-sm btn-block btn-disabled" disabled>今日已签到</button>
+            <button wx:else class="btn btn-primary btn-sm btn-block" bindtap="checkin" disabled="{{actionLoading === 'checkin'}}">{{actionLoading === 'checkin' ? '签到中…' : '立即签到'}}</button>
+          </block>
+          <block wx:elif="{{rule.code === 'complete_profile'}}">
+            <button wx:if="{{rule.claimed}}" class="btn btn-outline btn-sm btn-block btn-disabled" disabled>已领取</button>
+            <button wx:elif="{{user.profile_completed}}" class="btn btn-lime btn-sm btn-block" data-code="complete_profile" bindtap="claim" disabled="{{actionLoading === 'complete_profile'}}">领取奖励</button>
+            <button wx:else class="btn btn-outline btn-sm btn-block" bindtap="goProfileWeb">去完善资料</button>
+          </block>
+          <view wx:else class="rule-auto">完成对应行为自动到账</view>
+        </view>
+      </view>
+
+      <view class="section-head">
+        <view>
+          <view class="section-title">AI 权益兑换</view>
+          <view class="section-sub">积分兑换 Token 包、工具券与 1v1 诊断</view>
+        </view>
+      </view>
+      <view class="benefit-grid">
+        <view wx:for="{{benefits}}" wx:key="id" wx:for-item="b" class="benefit-card">
+          <view class="flex-between">
+            <text class="benefit-icon">{{b.iconText}}</text>
+            <text class="tag">{{b.kindLabel}}</text>
+          </view>
+          <view class="benefit-title">{{b.title}}</view>
+          <view class="benefit-desc">{{b.description}}</view>
+          <view class="benefit-foot">
+            <text class="benefit-cost">{{b.cost_points}} 积分</text>
+            <text class="benefit-stock">剩余 {{b.stock}}</text>
+          </view>
+          <button class="btn btn-sm btn-block {{b.affordable && b.stock > 0 ? 'btn-primary' : 'btn-outline btn-disabled'}}" data-index="{{index}}" bindtap="redeem" disabled="{{actionLoading === 'redeem-' + b.id}}">{{b.stock <= 0 ? '已兑完' : (!b.affordable ? '积分不足' : '立即兑换')}}</button>
+        </view>
+      </view>
+
+      <view class="section-head">
+        <view>
+          <view class="section-title">我的票券</view>
+          <view class="section-sub">报名活动后自动生成二维码电子票</view>
+        </view>
+        <view class="section-link" bindtap="goEvents">全部活动 →</view>
+      </view>
+      <view wx:if="{{tickets.length === 0}}" class="card empty-small">还没有报名活动，去活动页看看吧。</view>
+      <view wx:else class="card">
+        <view wx:for="{{tickets}}" wx:key="id" class="row" data-id="{{item.id}}" bindtap="goTicket">
+          <view class="row-main">
+            <view class="row-title">{{item.event_title}}</view>
+            <view class="row-sub">{{item.dateText}} · {{item.city}} · {{item.typeText}}</view>
+          </view>
+          <view class="row-right">
+            <view class="status-pill status-{{item.status}}">{{item.statusText}}</view>
+            <view class="row-link">查看电子票 →</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-head" wx:if="{{orders.length}}">
+        <view>
+          <view class="section-title">最近订单</view>
+          <view class="section-sub">会员订阅与活动票务订单</view>
+        </view>
+      </view>
+      <view class="card" wx:if="{{orders.length}}">
+        <view wx:for="{{orders}}" wx:key="id" class="row">
+          <view class="row-main">
+            <view class="row-title">{{item.title}}</view>
+            <view class="row-sub">{{item.typeText}} · {{item.timeText}} · {{item.order_no}}</view>
+          </view>
+          <view class="row-right">
+            <view class="row-amount">{{item.amountText}}</view>
+            <view class="status-pill status-{{item.status}}">{{item.statusText}}</view>
+            <button wx:if="{{item.status === 'pending'}}" class="btn btn-primary btn-sm order-pay-btn" data-id="{{item.id}}" bindtap="payOrder">去支付</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

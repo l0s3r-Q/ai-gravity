@@ -1,0 +1,78 @@
+<view class="page-bottom">
+  <view class="head">
+    <view class="kicker">MEMBERSHIP · DIGITAL CARD</view>
+    <view class="page-title">会员体系</view>
+    <view class="page-lead">免费探索，或成为 Pro / Founder。会员身份在网站与小程序实时同步。</view>
+  </view>
+
+  <view class="container">
+    <view wx:if="{{user && currentPlan}}" class="member-pass">
+      <view class="member-pass-top">
+        <text class="member-pass-brand">AI GRAVITY</text>
+        <text class="member-pass-tier">{{currentPlan.name}}</text>
+      </view>
+      <view class="member-pass-name">{{user.name}}</view>
+      <view class="member-pass-no">{{memberNo}}</view>
+      <view class="member-pass-foot">
+        <view>
+          <text class="label">有效期至</text>
+          <text class="value">{{isPaid ? expiryText : '永久有效'}}</text>
+        </view>
+        <view>
+          <text class="label">会员编号</text>
+          <text class="value">{{memberNo}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="login-card">
+      <view class="login-card-title">登录查看你的会员身份</view>
+      <view class="login-card-sub">微信一键登录后即可开通 Pro / Founder，权益实时同步到网站。</view>
+      <button class="btn btn-primary btn-block" bindtap="handleLogin">微信一键登录</button>
+    </view>
+
+    <view class="section-head">
+      <view>
+        <view class="section-title">选择你的引力轨道</view>
+        <view class="section-sub">按年付费更划算，所有付费方案均包含 Pro 核心权益</view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+    <view wx:for="{{plans}}" wx:key="id" class="plan-card {{selectedId === item.id ? 'selected' : ''}} {{item.recommended ? 'recommended' : ''}}" data-id="{{item.id}}" bindtap="selectPlan">
+      <view class="plan-top">
+        <view class="plan-name">{{item.name}}</view>
+        <view class="plan-badge-recommend" wx:if="{{item.recommended}}">最受欢迎</view>
+        <view class="plan-badge-current" wx:if="{{currentPlan && currentPlan.id === item.id && isPaid}}">当前方案</view>
+      </view>
+      <view class="plan-tagline">{{item.tagline}}</view>
+      <view class="plan-price-row">
+        <text class="plan-price">{{item.priceText}}</text>
+        <text class="plan-period">{{item.period}}</text>
+        <text class="plan-original" wx:if="{{item.originalText}}">{{item.originalText}}</text>
+      </view>
+      <view class="plan-benefits">
+        <view wx:for="{{item.benefits}}" wx:key="*this" wx:for-item="benefit" class="plan-benefit">✓ {{benefit}}</view>
+      </view>
+      <view class="plan-choose {{selectedId === item.id ? 'active' : ''}}">{{selectedId === item.id ? '已选择' : '选择此方案'}}</view>
+    </view>
+
+    <view class="free-note">免费「探索会员」注册即享：浏览社区、发布动态、连接成员、报名免费活动与积分任务。</view>
+
+    <view wx:if="{{selectedPlan}}" class="checkout-card">
+      <view class="flex-between">
+        <view>
+          <view class="checkout-label">已选择方案</view>
+          <view class="checkout-plan">{{selectedPlan.name}}</view>
+        </view>
+        <view class="checkout-total">{{finalText}}</view>
+      </view>
+      <view class="promo-row">
+        <input class="input promo-input" placeholder="优惠码（选填，试试 GRAVITY20）" placeholder-class="input-placeholder" value="{{promoCode}}" bindinput="onPromoInput" />
+        <button class="btn btn-outline btn-sm promo-btn" bindtap="applyPromo" disabled="{{promoLoading}}">应用</button>
+      </view>
+      <view class="promo-ok" wx:if="{{promo && promo.valid}}">✓ 优惠码已应用，立减 {{promo.discount_cents / 100}} 元</view>
+      <button class="btn btn-lime btn-block checkout-btn" bindtap="checkout" disabled="{{processing}}">{{processing ? '处理中…' : (user ? '立即开通 · ' + finalText : '登录后开通')}}</button>
+      <view class="checkout-secure">安全支付 · 支持微信支付 · 权益实时到账</view>
+    </view>
+  </view>
+</view>

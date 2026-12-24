@@ -1,0 +1,129 @@
+<view class="page-bottom">
+  <view class="hero">
+    <view class="cover-ring"></view>
+    <view class="kicker kicker-light">AI BUILDERS · MEMBERSHIP COMMUNITY</view>
+    <view class="hero-title">
+      <view>让 AI 创造者</view>
+      <view class="accent">在同一个引力场相遇</view>
+    </view>
+    <view class="hero-sub">AI 引力场是面向 AI 创业者、开发者与 AI 兴趣人群的会员制社群。连接人脉、资源、AI 工具权益与线下活动。</view>
+    <view class="hero-actions">
+      <button class="btn btn-lime" bindtap="handleLogin" wx:if="{{!user}}">微信一键登录</button>
+      <button class="btn btn-lime" bindtap="goMe" wx:else>进入我的空间</button>
+      <button class="btn btn-ghost hero-btn-outline" bindtap="goMembership">查看会员权益</button>
+    </view>
+    <view class="hero-meta">
+      <view class="hero-stat">
+        <view class="hero-stat-num">{{memberTotal}}</view>
+        <view class="hero-stat-label">社区成员</view>
+      </view>
+      <view class="hero-stat">
+        <view class="hero-stat-num">5M</view>
+        <view class="hero-stat-label">Token 可兑额度</view>
+      </view>
+      <view class="hero-stat">
+        <view class="hero-stat-num">4</view>
+        <view class="hero-stat-label">商业服务模块</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="container">
+    <view class="feature-strip">
+      <view class="feature-item" bindtap="goEvents">
+        <view class="feature-icon">01</view>
+        <view class="feature-title">线下活动</view>
+        <view class="feature-sub">闭门夜 · 工作坊 · Brunch</view>
+      </view>
+      <view class="feature-item" bindtap="goNetwork">
+        <view class="feature-icon">02</view>
+        <view class="feature-title">人脉匹配</view>
+        <view class="feature-sub">按身份与需求找到对的人</view>
+      </view>
+      <view class="feature-item" bindtap="goMembership">
+        <view class="feature-icon">03</view>
+        <view class="feature-title">AI 权益</view>
+        <view class="feature-sub">积分兑换 Token 与工具</view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <view>
+        <view class="section-title">下一场，线下见</view>
+        <view class="section-sub">真正有价值的连接，发生在活动结束之后</view>
+      </view>
+      <view class="section-link" bindtap="goEvents">全部活动 →</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+    <view wx:elif="{{events.length === 0}}" class="empty">近期暂无活动，去会员页看看权益吧。</view>
+    <view wx:for="{{events}}" wx:key="id" wx:for-item="ev" class="event-card" data-id="{{ev.id}}" bindtap="goEvent">
+      <view class="cover event-card-cover cover-{{ev.cover_style}}">
+        <view class="cover-ring"></view>
+        <view class="cover-cat">{{ev.category}}</view>
+        <view class="event-card-date">
+          <text class="month">{{ev.date.month}}</text>
+          <text class="day">{{ev.date.day}}</text>
+        </view>
+      </view>
+      <view class="event-card-body">
+        <view class="event-card-meta">
+          <text>{{ev.timeText}} 开始</text>
+          <text>{{ev.city}} · {{ev.venue}}</text>
+        </view>
+        <view class="event-card-title">{{ev.title}}</view>
+        <view class="event-card-summary">{{ev.summary}}</view>
+        <view class="event-card-foot">
+          <view>
+            <text class="price {{ev.price_cents === 0 ? 'price-free' : ''}}">{{ev.priceText}}</text>
+            <text class="price-old" wx:if="{{ev.memberPriceText}}">{{ev.memberPriceText}}</text>
+          </view>
+          <view class="event-card-cap">{{ev.registered_count}}/{{ev.capacity}} 人已报名</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <view>
+        <view class="section-title">社区精选</view>
+        <view class="section-sub">真实的问题、资源与连接</view>
+      </view>
+      <view class="section-link" bindtap="goCommunity">进入社区 →</view>
+    </view>
+    <view wx:for="{{posts}}" wx:key="id" wx:for-item="post" class="post-card" data-id="{{post.id}}" bindtap="goPost">
+      <view class="post-head">
+        <view class="avatar">{{post.authorInitial}}</view>
+        <view class="post-author">
+          <text class="post-author-name">{{post.authorName}}</text>
+          <text class="post-author-sub">{{post.timeAgo}}</text>
+        </view>
+        <view class="post-type post-type-{{post.type}}">{{post.typeLabel}}</view>
+      </view>
+      <view class="post-title">{{post.excerpt}}</view>
+      <view class="post-content post-clamp">{{post.content}}</view>
+    </view>
+
+    <view class="section-head">
+      <view>
+        <view class="section-title">值得认识的成员</view>
+        <view class="section-sub">{{memberTotal}} 位 AI 创业者、开发者与投资人</view>
+      </view>
+      <view class="section-link" bindtap="goNetwork">人脉广场 →</view>
+    </view>
+    <view class="member-scroll">
+      <view wx:for="{{members}}" wx:key="id" class="member-mini">
+        <view class="avatar">{{item.initial}}</view>
+        <view class="member-mini-name">{{item.name}}</view>
+        <view class="member-mini-role">{{item.headline}}</view>
+        <view class="tag tag-lime member-mini-tier" wx:if="{{item.tierLabel}}">{{item.tierLabel}}</view>
+      </view>
+    </view>
+
+    <view class="join-banner">
+      <view class="join-kicker">MEMBERSHIP</view>
+      <view class="join-title">加入 AI 引力场，解锁会员价活动与 AI Token 礼包</view>
+      <view class="join-sub">网站与小程序会员权益实时同步，独立会员编号与电子会员卡。</view>
+      <button class="btn btn-lime btn-block" bindtap="goMembership">了解会员方案</button>
+    </view>
+  </view>
+</view>

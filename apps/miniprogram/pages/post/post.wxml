@@ -1,0 +1,43 @@
+<view wx:if="{{loading}}" class="loading">加载中…</view>
+<view wx:elif="{{error}}" class="empty">{{error}}</view>
+<view wx:else class="page-wrap">
+  <view class="container">
+    <view class="post-detail-card">
+      <view class="post-head">
+        <view class="avatar">{{post.authorInitial}}</view>
+        <view class="post-author">
+          <view class="post-author-name">{{post.authorName}}</view>
+          <view class="post-author-sub">{{post.authorSub}}</view>
+        </view>
+        <view class="post-type post-type-{{post.type}}">{{post.typeLabel}}</view>
+      </view>
+      <view class="post-title" wx:if="{{post.title}}">{{post.title}}</view>
+      <view class="post-body">{{post.content}}</view>
+      <view class="post-tags" wx:if="{{post.tags.length}}">
+        <view wx:for="{{post.tags}}" wx:key="*this" wx:for-item="tag" class="tag">#{{tag}}</view>
+      </view>
+      <view class="post-foot">
+        <view class="post-like {{post.liked ? 'active' : ''}}" bindtap="toggleLike">{{post.liked ? '♥ 已赞' : '♡ 赞'}} {{post.like_count}}</view>
+        <view class="post-count">💬 {{post.comment_count}} 条评论</view>
+      </view>
+    </view>
+
+    <view class="comments-head">评论</view>
+    <view wx:if="{{comments.length === 0}}" class="empty small">还没有评论，来说第一句吧。</view>
+    <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+      <view class="avatar avatar-sm">{{item.authorInitial}}</view>
+      <view class="comment-body">
+        <view class="flex-between">
+          <text class="comment-author">{{item.authorName}}</text>
+          <text class="comment-time">{{item.timeAgo}}</text>
+        </view>
+        <view class="comment-text">{{item.content}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="comment-bar">
+    <input class="input comment-input" placeholder="写下你的评论…" placeholder-class="input-placeholder" value="{{commentText}}" bindinput="onCommentInput" confirm-type="send" bindconfirm="submitComment" />
+    <button class="btn btn-primary btn-sm comment-send" bindtap="submitComment" disabled="{{sending || !commentText}}">发送</button>
+  </view>
+</view>

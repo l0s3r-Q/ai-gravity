@@ -1,0 +1,34 @@
+<view class="page-bottom">
+  <view class="head">
+    <view class="kicker">NETWORK · RESOURCE MATCHING</view>
+    <view class="page-title">人脉与资源匹配</view>
+    <view class="page-lead">按身份和需求找到对的人：技术合伙人、商业伙伴、投资人与出海资源。</view>
+  </view>
+
+  <view class="container">
+    <view class="count-line">发现成员 · {{total}} 位</view>
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+    <view wx:elif="{{members.length === 0}}" class="empty">还没有成员资料。</view>
+
+    <view wx:for="{{members}}" wx:key="id" class="member-card">
+      <view class="member-head">
+        <view class="avatar">{{item.initial}}</view>
+        <view class="flex-1 member-info">
+          <view class="member-name-row">
+            <text class="member-name">{{item.name}}</text>
+            <text class="tag tag-lime" wx:if="{{item.tierLabel}}">{{item.tierLabel}}</text>
+          </view>
+          <view class="member-headline">{{item.headline}}</view>
+        </view>
+      </view>
+      <view class="member-tags">
+        <text wx:for="{{item.identity_tags}}" wx:key="*this" wx:for-item="tag" class="tag tag-blue">{{tag}}</text>
+        <text wx:for="{{item.need_tags}}" wx:key="*this" wx:for-item="tag" class="tag tag-lime">{{tag}}</text>
+      </view>
+      <view class="member-foot">
+        <view class="member-loc">{{item.location || '远程'}} · {{item.stats.accepted_connections}} 位连接</view>
+        <button class="btn btn-sm {{item.connStatus === 'accepted' || item.connStatus === 'pending_out' ? 'btn-outline btn-disabled' : 'btn-primary'}}" data-index="{{index}}" bindtap="connect" disabled="{{item.connStatus === 'accepted' || item.connStatus === 'pending_out'}}">{{item.connLabel}}</button>
+      </view>
+    </view>
+  </view>
+</view>

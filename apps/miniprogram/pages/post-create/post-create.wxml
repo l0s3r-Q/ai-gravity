@@ -1,0 +1,32 @@
+<view class="container page-bottom">
+  <view class="create-head">
+    <view class="kicker">NEW POST</view>
+    <view class="create-title">发布一条动态</view>
+    <view class="create-sub">分享一个进展、抛出一个问题，或者直接说出你需要的资源。</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">内容类型</view>
+      <view class="tag-row">
+        <view wx:for="{{types}}" wx:key="value" class="type-chip {{form.type === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="onType">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="field">
+      <view class="field-label">标题（选填）</view>
+      <input class="input" placeholder="用一句话说清楚这件事" placeholder-class="input-placeholder" maxlength="100" value="{{form.title}}" bindinput="onTitle" />
+    </view>
+    <view class="field">
+      <view class="field-label">正文</view>
+      <textarea class="textarea" placeholder="说说你正在做什么、遇到了什么问题，或者需要什么样的资源与伙伴…" placeholder-class="input-placeholder" maxlength="3000" value="{{form.content}}" bindinput="onContent" />
+      <view class="char-count">{{form.content.length}}/3000</view>
+    </view>
+    <view class="field">
+      <view class="field-label">标签（最多 6 个，用逗号分隔）</view>
+      <input class="input" placeholder="例如：寻找合伙人, Agent, 出海" placeholder-class="input-placeholder" value="{{form.tags}}" bindinput="onTags" />
+    </view>
+  </view>
+
+  <view class="tip-card">发布动态 +10 积分 / 天。内容发布后可能需要运营审核，通过后会公开展示。</view>
+  <button class="btn btn-primary btn-block" bindtap="submit" disabled="{{submitting}}">{{submitting ? '正在发布…' : '发布'}}</button>
+</view>

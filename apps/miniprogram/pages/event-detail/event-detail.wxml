@@ -1,0 +1,97 @@
+<view wx:if="{{loading}}" class="loading">正在加载活动…</view>
+<view wx:elif="{{error}}" class="empty">{{error}}</view>
+<view wx:else>
+  <view class="detail-cover cover cover-{{event.cover_style}}">
+    <view class="cover-ring"></view>
+    <view class="cover-cat">{{event.category}}</view>
+    <view class="detail-cover-body">
+      <view class="detail-date">📅 {{event.dateText}}</view>
+      <view class="detail-title">{{event.title}}</view>
+      <view class="detail-summary">{{event.summary}}</view>
+      <view class="detail-meta">📍 {{event.city}} · {{event.venue}}　👥 {{event.registered_count}}/{{event.capacity}} 人已报名</view>
+    </view>
+  </view>
+
+  <view class="container detail-content">
+    <view class="card">
+      <view class="card-head"><view class="card-title">关于这场活动</view></view>
+      <view class="detail-desc">{{event.description}}</view>
+      <view class="address-box" wx:if="{{event.address}}">
+        <view class="address-title">{{event.venue}}</view>
+        <view class="address-sub">{{event.address}}</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{event.agenda.length}}">
+      <view class="card-head"><view class="card-title">活动议程</view></view>
+      <view wx:for="{{event.agenda}}" wx:key="index" class="agenda-item">
+        <view class="agenda-time">{{item.time}}</view>
+        <view class="agenda-dot"></view>
+        <view class="agenda-body">
+          <view class="agenda-title">{{item.title}}</view>
+          <view class="agenda-speaker" wx:if="{{item.speaker}}">{{item.speaker}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{event.speakers.length}}">
+      <view class="card-head"><view class="card-title">分享嘉宾</view></view>
+      <view wx:for="{{event.speakers}}" wx:key="index" class="speaker-row">
+        <view class="avatar avatar-sm">{{item.name}}</view>
+        <view class="flex-1 speaker-info">
+          <view class="speaker-name">{{item.name}}</view>
+          <view class="speaker-role">{{item.role}}</view>
+          <view class="speaker-bio" wx:if="{{item.bio}}">{{item.bio}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{!event.is_registered && !event.isPast}}">
+      <view class="card-head"><view class="card-title">报名信息</view></view>
+      <view class="flex-between">
+        <view>
+          <view class="price {{event.price_cents === 0 ? 'price-free' : ''}}">{{priceText}}</view>
+          <view class="price-old" wx:if="{{event.price_cents > 0 && event.is_paid_member && event.price_cents > event.member_price_cents}}">{{originalText}}</view>
+        </view>
+        <view class="tag tag-lime" wx:if="{{event.is_paid_member && event.price_cents > 0}}">会员价已生效</view>
+      </view>
+      <view class="upgrade-hint" wx:if="{{event.price_cents > 0 && !event.is_paid_member && event.member_price_cents < event.price_cents}}" bindtap="goMembership">
+        ✦ 升级 Pro 立省 {{event.upgradeSaveText}} → 了解会员
+      </view>
+      <view wx:if="{{event.price_cents > 0}}" class="promo-row">
+        <input class="input promo-input" placeholder="优惠码（选填，试试 GRAVITY20）" placeholder-class="input-placeholder" value="{{promoCode}}" bindinput="onPromoInput" />
+        <button class="btn btn-outline btn-sm promo-btn" bindtap="applyPromo" disabled="{{promoLoading}}">应用</button>
+      </view>
+      <view class="promo-ok" wx:if="{{promo && promo.valid}}">✓ 优惠码已应用，立减 {{promo.discount_cents / 100}} 元</view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><view class="card-title">报名与入场须知</view></view>
+      <view class="note-line">· 报名成功后自动生成二维码电子票，可在「我的 → 我的票券」查看。</view>
+      <view class="note-line">· 现场出示电子票二维码，由工作人员扫码核销后入场。</view>
+      <view class="note-line">· Pro / Founder 会员自动享受会员价，无需额外领券。</view>
+      <view class="note-line">· 网站与小程序账号、会员与票券实时同步。</view>
+    </view>
+
+    <view class="progress-card">
+      <view class="flex-between progress-head">
+        <text>报名进度</text>
+        <text>{{event.registered_count}}/{{event.capacity}} · 剩余 {{event.remaining}} 席</text>
+      </view>
+      <view class="progress-bar"><view class="progress-fill" style="width: {{event.progressPct}}%;"></view></view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bottom-price">
+      <view class="bottom-label">{{event.is_registered ? '已报名' : '报名费用'}}</view>
+      <view class="bottom-value">{{event.is_registered ? '待签到' : priceText}}</view>
+    </view>
+    <button wx:if="{{event.is_registered}}" class="btn btn-primary bottom-btn" bindtap="goTicket">查看电子票</button>
+    <button wx:elif="{{event.isPast}}" class="btn btn-outline bottom-btn btn-disabled">活动已结束</button>
+    <button wx:elif="{{event.remaining <= 0}}" class="btn btn-outline bottom-btn btn-disabled">名额已满</button>
+    <button wx:else class="btn btn-lime bottom-btn" bindtap="register" disabled="{{registering}}">
+      {{registering ? '处理中…' : (user ? '立即报名' : '登录并报名')}}
+    </button>
+  </view>
+</view>

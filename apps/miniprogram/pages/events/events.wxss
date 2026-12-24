@@ -1,0 +1,56 @@
+.head {
+  background: #f4f2eb;
+  padding: 36rpx 32rpx 8rpx;
+}
+
+.page-title {
+  font-size: 54rpx;
+  font-weight: 700;
+  letter-spacing: -2rpx;
+  line-height: 1.1;
+}
+
+.page-lead {
+  font-size: 26rpx;
+  color: #6b6e79;
+  line-height: 1.65;
+  margin-top: 14rpx;
+}
+
+.tabs-row {
+  margin: 24rpx 0 20rpx;
+}
+
+.member-strip {
+  display: flex;
+  align-items: center;
+  background: #0a0b0f;
+  color: #ffffff;
+  border-radius: 28rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.member-strip-title {
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.member-strip-sub {
+  font-size: 22rpx;
+  color: #a7aab8;
+  margin-top: 4rpx;
+}
+
+.member-strip-link {
+  color: #c9ff3d;
+  font-size: 24rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.event-card-cap {
+  font-size: 22rpx;
+  color: #6b6e79;
+}

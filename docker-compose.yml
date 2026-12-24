@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    container_name: ai-gravity
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 8787
+      # 容器内数据统一落盘到挂载卷
+      DB_PATH: /app/apps/server/data/aigravity.db
+    volumes:
+      - ./data:/app/apps/server/data

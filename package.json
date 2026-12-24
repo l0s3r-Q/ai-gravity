@@ -1,0 +1,25 @@
+{
+  "name": "ai-gravity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI 引力场 — 面向 AI 创业者、开发者与爱好者的会员制社群平台（Web + 小程序 + 管理后台）",
+  "workspaces": [
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,green \"npm run dev -w apps/server\" \"npm run dev -w apps/web\"",
+    "dev:server": "npm run dev -w apps/server",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w apps/server",
+    "seed": "npm run seed -w apps/server",
+    "test": "npm run test -w apps/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

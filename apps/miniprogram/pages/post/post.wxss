@@ -1,0 +1,100 @@
+.page-wrap {
+  padding-bottom: 170rpx;
+}
+
+.container {
+  padding-top: 28rpx;
+}
+
+.post-detail-card {
+  background: #ffffff;
+  border: 2rpx solid #e5e2d8;
+  border-radius: 40rpx;
+  padding: 34rpx 32rpx;
+}
+
+.post-body {
+  font-size: 29rpx;
+  line-height: 1.8;
+  color: #333640;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-count {
+  font-size: 24rpx;
+  color: #6b6e79;
+}
+
+.comments-head {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin: 38rpx 0 20rpx;
+}
+
+.empty.small {
+  padding: 40rpx 0;
+  font-size: 24rpx;
+}
+
+.comment-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 22rpx;
+}
+
+.comment-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+  background: #ffffff;
+  border: 2rpx solid #e5e2d8;
+  border-radius: 24rpx;
+  padding: 18rpx 22rpx;
+}
+
+.comment-author {
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.comment-time {
+  font-size: 20rpx;
+  color: #8c8f9a;
+}
+
+.comment-text {
+  font-size: 26rpx;
+  line-height: 1.65;
+  color: #40434e;
+  margin-top: 8rpx;
+  white-space: pre-wrap;
+}
+
+.comment-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 2rpx solid #e5e2d8;
+  padding: 18rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+}
+
+.comment-input {
+  flex: 1;
+  height: 76rpx;
+  min-height: 76rpx;
+  border-radius: 999rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+}
+
+.comment-send {
+  flex-shrink: 0;
+  margin: 0;
+}

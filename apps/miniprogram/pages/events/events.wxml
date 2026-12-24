@@ -1,0 +1,56 @@
+<view class="page-bottom">
+  <view class="head">
+    <view class="kicker">EVENTS · OFFLINE CONNECTIONS</view>
+    <view class="page-title">线下活动</view>
+    <view class="page-lead">闭门夜、实战工作坊与 Builder Brunch。会员享专属票价与优先席位。</view>
+  </view>
+
+  <view class="container">
+    <view class="flex-between tabs-row">
+      <view class="tabs">
+        <view class="tab {{tab === 'upcoming' ? 'active' : ''}}" data-value="upcoming" bindtap="onTab">即将开始 {{upcomingCount}}</view>
+        <view class="tab {{tab === 'past' ? 'active' : ''}}" data-value="past" bindtap="onTab">往期活动 {{pastCount}}</view>
+      </view>
+    </view>
+
+    <view class="member-strip" bindtap="goMembership">
+      <view class="flex-1">
+        <view class="member-strip-title">Pro 会员享活动专属票价</view>
+        <view class="member-strip-sub">最高省 40%，并享优先席位与闭门活动邀请</view>
+      </view>
+      <view class="member-strip-link">了解 →</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+    <view wx:elif="{{list.length === 0}}" class="empty">这个分类下暂时没有活动，去看看另一栏吧。</view>
+
+    <view wx:for="{{list}}" wx:key="id" wx:for-item="ev" class="event-card" data-id="{{ev.id}}" bindtap="goDetail">
+      <view class="cover event-card-cover cover-{{ev.cover_style}}">
+        <view class="cover-ring"></view>
+        <view class="cover-cat">{{ev.category}}</view>
+        <view wx:if="{{ev.past}}" class="event-card-flag muted">已结束</view>
+        <view wx:elif="{{ev.my_registration_status === 'registered'}}" class="event-card-flag">已报名</view>
+        <view wx:elif="{{ev.remaining <= 10 && ev.remaining > 0}}" class="event-card-flag">仅剩 {{ev.remaining}} 席</view>
+        <view class="event-card-date">
+          <text class="month">{{ev.date.month}}</text>
+          <text class="day">{{ev.date.day}}</text>
+        </view>
+      </view>
+      <view class="event-card-body">
+        <view class="event-card-meta">
+          <text>{{ev.timeText}}</text>
+          <text>{{ev.city}} · {{ev.venue}}</text>
+        </view>
+        <view class="event-card-title">{{ev.title}}</view>
+        <view class="event-card-summary">{{ev.summary}}</view>
+        <view class="event-card-foot">
+          <view>
+            <text class="price {{ev.price_cents === 0 ? 'price-free' : ''}}">{{ev.priceText}}</text>
+            <text class="price-old" wx:if="{{ev.memberPriceText}}">{{ev.memberPriceText}}</text>
+          </view>
+          <view class="event-card-cap">{{ev.registered_count}}/{{ev.capacity}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

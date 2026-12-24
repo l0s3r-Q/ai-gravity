@@ -1,0 +1,84 @@
+.head {
+  padding: 36rpx 32rpx 8rpx;
+}
+
+.page-title {
+  font-size: 52rpx;
+  font-weight: 700;
+  letter-spacing: -2rpx;
+  line-height: 1.1;
+}
+
+.page-lead {
+  font-size: 25rpx;
+  color: #6b6e79;
+  line-height: 1.65;
+  margin-top: 14rpx;
+}
+
+.count-line {
+  font-size: 23rpx;
+  color: #6b6e79;
+  margin: 22rpx 0 20rpx;
+}
+
+.member-card {
+  background: #ffffff;
+  border: 2rpx solid #e5e2d8;
+  border-radius: 34rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.member-head {
+  display: flex;
+  align-items: center;
+}
+
+.member-info {
+  margin-left: 18rpx;
+}
+
+.member-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.member-name {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.member-headline {
+  font-size: 24rpx;
+  color: #6b6e79;
+  line-height: 1.5;
+  margin-top: 6rpx;
+}
+
+.member-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin: 20rpx 0;
+}
+
+.member-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18rpx;
+  border-top: 2rpx solid #f0eee5;
+}
+
+.member-loc {
+  font-size: 22rpx;
+  color: #6b6e79;
+}
+
+.member-foot .btn {
+  margin: 0;
+  flex-shrink: 0;
+}

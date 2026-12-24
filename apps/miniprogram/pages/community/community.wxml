@@ -1,0 +1,46 @@
+<view class="page-bottom">
+  <view class="community-head">
+    <view class="kicker">COMMUNITY · RESOURCE BOARD</view>
+    <view class="page-title">正在发生的连接</view>
+    <view class="page-lead">发布你的进展、资源与需求，让对的人看见你。</view>
+  </view>
+
+  <view class="container">
+    <view class="flex-between toolbar">
+      <view class="tabs">
+        <view wx:for="{{types}}" wx:key="value" class="tab {{activeType === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="onType">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="flex-between sort-row">
+      <view class="sort-pills">
+        <view class="sort-pill {{sort === 'latest' ? 'active' : ''}}" data-value="latest" bindtap="onSort">最新</view>
+        <view class="sort-pill {{sort === 'hot' ? 'active' : ''}}" data-value="hot" bindtap="onSort">热门</view>
+      </view>
+      <button class="btn btn-primary btn-sm" bindtap="goCreate">＋ 发布动态</button>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+    <view wx:elif="{{posts.length === 0}}" class="empty">这里暂时没有内容，成为第一个发布的人吧。</view>
+
+    <view wx:for="{{posts}}" wx:key="id" wx:for-item="post" class="post-card" data-id="{{post.id}}" bindtap="goPost">
+      <view class="post-head">
+        <view class="avatar">{{post.authorInitial}}</view>
+        <view class="post-author">
+          <view class="post-author-name">{{post.authorName}}</view>
+          <view class="post-author-sub">{{post.author.headline || post.author.occupation || 'AI 引力场成员'}} · {{post.timeAgo}}</view>
+        </view>
+        <view class="post-type post-type-{{post.type}}">{{post.typeLabel}}</view>
+      </view>
+      <view class="post-title" wx:if="{{post.title}}">{{post.title}}</view>
+      <view class="post-content clamp-4">{{post.content}}</view>
+      <view class="post-tags" wx:if="{{post.tags.length}}">
+        <view wx:for="{{post.tags}}" wx:key="*this" wx:for-item="tag" class="tag">#{{tag}}</view>
+      </view>
+      <view class="post-foot">
+        <view class="post-stat">♡ {{post.like_count}} 赞</view>
+        <view class="post-stat">💬 {{post.comment_count}} 评论</view>
+        <view class="post-stat">查看详情 →</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,49 @@
+.create-head {
+  padding: 24rpx 0 28rpx;
+}
+
+.create-title {
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.create-sub {
+  font-size: 25rpx;
+  color: #6b6e79;
+  line-height: 1.65;
+  margin-top: 10rpx;
+}
+
+.type-chip {
+  padding: 14rpx 26rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #d5d1c4;
+  background: #ffffff;
+  font-size: 25rpx;
+  color: #464a55;
+}
+
+.type-chip.active {
+  background: #0a0b0f;
+  border-color: #0a0b0f;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 21rpx;
+  color: #8c8f9a;
+  margin-top: 8rpx;
+}
+
+.tip-card {
+  background: #efffc4;
+  color: #3e5000;
+  border-radius: 22rpx;
+  padding: 22rpx 26rpx;
+  font-size: 23rpx;
+  line-height: 1.6;
+  margin: 24rpx 0;
+}

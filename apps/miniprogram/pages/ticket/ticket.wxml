@@ -1,0 +1,52 @@
+<view wx:if="{{loading}}" class="loading">正在生成电子票…</view>
+<view wx:elif="{{error}}" class="empty">{{error}}
+  <view class="mt-24"><button class="btn btn-primary btn-sm" bindtap="goEvents">浏览更多活动</button></view>
+</view>
+<view wx:else class="container page-bottom">
+  <view class="ticket-card">
+    <view class="ticket-top">
+      <view class="ticket-brand">AI GRAVITY · 电子票券</view>
+      <view class="status-pill status-{{ticket.status}}">{{ticket.statusText}}</view>
+    </view>
+    <view class="ticket-title">{{ticket.event_title}}</view>
+    <view class="ticket-row">
+      <view class="ticket-label">活动时间</view>
+      <view class="ticket-value">{{ticket.dateText}}</view>
+    </view>
+    <view class="ticket-row">
+      <view class="ticket-label">活动地点</view>
+      <view class="ticket-value">{{ticket.city}} · {{ticket.venue}}</view>
+      <view class="ticket-sub" wx:if="{{ticket.address}}">{{ticket.address}}</view>
+    </view>
+    <view class="ticket-grid">
+      <view>
+        <view class="ticket-label">持票人</view>
+        <view class="ticket-value">{{ticket.attendeeName}}</view>
+      </view>
+      <view>
+        <view class="ticket-label">票种</view>
+        <view class="ticket-value">{{ticket.typeText}}</view>
+      </view>
+      <view>
+        <view class="ticket-label">票号</view>
+        <view class="ticket-value mono">{{ticket.ticket_no}}</view>
+      </view>
+      <view>
+        <view class="ticket-label">实付</view>
+        <view class="ticket-value">{{ticket.priceText}}</view>
+      </view>
+    </view>
+    <view class="ticket-checked" wx:if="{{ticket.checkedText}}">签到时间：{{ticket.checkedText}}</view>
+  </view>
+
+  <view class="qr-card">
+    <view class="qr-wrap">
+      <image class="qr-image" src="{{ticket.qr_data_url}}" mode="aspectFit" />
+      <view class="qr-stamp" wx:if="{{ticket.status === 'checked_in'}}">已签到</view>
+      <view class="qr-stamp danger" wx:if="{{ticket.status === 'cancelled'}}">已取消</view>
+    </view>
+    <view class="qr-token mono">{{ticket.qr_payload}}</view>
+    <button class="btn btn-outline btn-sm btn-block qr-btn" bindtap="copyToken">复制票券内容</button>
+    <view class="qr-tip">请在签到处出示二维码，由工作人员扫码核销入场。票券在网站与小程序实时同步。</view>
+  </view>
+</view>

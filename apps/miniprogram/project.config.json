@@ -1,0 +1,19 @@
+{
+  "description": "AI 引力场 · 微信小程序端（与网站、管理后台共用 API 与数据库）",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.7.0",
+  "appid": "touristappid",
+  "projectname": "ai-gravity-miniprogram",
+  "condition": {}
+}
